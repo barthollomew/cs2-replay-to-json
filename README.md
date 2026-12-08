@@ -15,7 +15,18 @@ Counter-Strike 2 match replays (`.dem` files) pack hundreds of megabytes of tick
 - **HuffmanTree**: decodes Huffman field paths used in entity delta compression. Weights match the Source 2 engine.
 - **Virtual Threads**: parser and consumer run on separate virtual threads with a bounded queue. Analytics and UI rendering run off the parse hot path.
 
-## Build
+## Quickstart
+
+Download the prebuilt `v1.0.0` release zip (Java 21+ required). Compiled CS2 protobufs and runtime dependencies are already bundled so no build or network proto fetch is needed:
+
+```bash
+curl -LO https://github.com/barthollomew/cs2-replay-to-json/releases/download/v1.0.0/hl2dem-1.0.zip
+unzip hl2dem-1.0.zip
+./hl2dem-1.0/bin/hl2dem --help
+./hl2dem-1.0/bin/hl2dem match.dem --out out.ndjson --format json
+```
+
+## Build from Source
 
 ```bash
 ./gradlew clean build

@@ -35,6 +35,10 @@ public final class Main {
             System.err.println("Usage: hl2dem <file.dem> [--out <file>] [--format json|csv]");
             System.exit(1);
         }
+        if (args[0].equals("--help") || args[0].equals("-h")) {
+            System.out.println("Usage: hl2dem <file.dem> [--out <file>] [--format json|csv]");
+            return;
+        }
 
         Path demoPath  = Path.of(args[0]);
         String format  = "json";
